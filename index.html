@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="AtoZCleaning: Professional restroom cleaning for commercial & residential spaces. Eco-friendly, trusted, and spotless results. Book now!">
+  <meta name="keywords" content="restroom cleaning, commercial cleaning, sanitization, disinfection, eco-friendly cleaning">
+  <title>AtoZCleaning | Spotless Restrooms, Healthier Spaces</title>
+  <!-- Google Fonts: Inter & Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1e2a3e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .logo, .nav-links a, .cta-btn, .process-step h4, .service-card h3 {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* sticky nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      z-index: 1000;
+      padding: 16px 0;
+      transition: all 0.2s ease;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0a4b6e;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #2c9cd4;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1f3b4c;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #2c9cd4;
+    }
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: #0a4b6e;
+      cursor: pointer;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #2c9cd4;
+      color: white;
+      box-shadow: 0 4px 10px rgba(44, 156, 212, 0.2);
+    }
+    .btn-primary:hover {
+      background: #1f7fb0;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -8px rgba(44, 156, 212, 0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #2c9cd4;
+      color: #2c9cd4;
+    }
+    .btn-outline:hover {
+      background: #e9f4fb;
+      transform: translateY(-2px);
+    }
+
+    /* hero */
+    .hero {
+      padding: 80px 0 90px;
+      background: linear-gradient(135deg, #f9fdfe 0%, #ffffff 100%);
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: #0a2f44;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #4a627a;
+      margin-bottom: 32px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-image {
+      flex: 1;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+    }
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .hero-image:hover img {
+      transform: scale(1.02);
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 16px;
+      color: #0a2f44;
+    }
+    .section-sub {
+      text-align: center;
+      color: #5d6f83;
+      max-width: 700px;
+      margin: 0 auto 48px auto;
+      font-size: 1.1rem;
+    }
+
+    /* services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 32px;
+      margin: 40px 0;
+    }
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s;
+      border: 1px solid #eef2f9;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.1);
+      border-color: #cbe4fe;
+    }
+    .service-icon {
+      font-size: 2.8rem;
+      color: #2c9cd4;
+      margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    .service-card p {
+      color: #5a6e86;
+      font-size: 0.95rem;
+    }
+
+    /* why choose us */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      margin: 40px 0;
+    }
+    .why-item {
+      text-align: center;
+      background: #fafdff;
+      padding: 28px 16px;
+      border-radius: 28px;
+      transition: 0.2s;
+    }
+    .why-icon {
+      font-size: 2.4rem;
+      color: #2c9cd4;
+      margin-bottom: 18px;
+    }
+    .why-item h4 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+    .why-item p {
+      color: #5c6f8c;
+    }
+
+    /* Process stepper */
+    .process-stepper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 60px 0 20px;
+    }
+    .step {
+      flex: 1;
+      min-width: 180px;
+      text-align: center;
+      position: relative;
+    }
+    .step-circle {
+      background: white;
+      border: 2px solid #cbe4fe;
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #2c9cd4;
+      background: #f5faff;
+      transition: 0.2s;
+    }
+    .step.active .step-circle {
+      background: #2c9cd4;
+      color: white;
+      border-color: #2c9cd4;
+      box-shadow: 0 6px 14px rgba(44,156,212,0.2);
+    }
+    .step h4 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 0.85rem;
+      color: #60758b;
+    }
+    .connector {
+      display: none;
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+    .testimonial-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+      border: 1px solid #ecf3fa;
+    }
+    .stars {
+      color: #f5b042;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+    .testimonial-text {
+      font-style: normal;
+      font-weight: 500;
+      margin-bottom: 20px;
+      color: #2d3e50;
+    }
+    .client-name {
+      font-weight: 700;
+      margin-top: 8px;
+      color: #0a4b6e;
+    }
+
+    /* booking form */
+    .booking-section {
+      background: #f7fcfe;
+      border-radius: 48px;
+      padding: 48px 40px;
+      margin: 60px 0;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .form-group input, .form-group select {
+      padding: 14px 18px;
+      border-radius: 32px;
+      border: 1px solid #dce5ef;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      background: white;
+      transition: 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #2c9cd4;
+      box-shadow: 0 0 0 3px rgba(44,156,212,0.1);
+    }
+    .full-width {
+      grid-column: span 2;
+    }
+    .btn-submit {
+      background: #0a4b6e;
+      color: white;
+      border: none;
+      width: 100%;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .btn-submit:hover {
+      background: #083c57;
+    }
+
+    /* before after section */
+    .beforeafter {
+      background: #ffffff;
+      border-radius: 48px;
+      margin: 60px 0;
+      text-align: center;
+    }
+    .ba-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .ba-card {
+      flex: 1;
+      min-width: 250px;
+      background: #f9fbfd;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+    }
+    .ba-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+    .ba-label {
+      padding: 16px;
+      font-weight: 600;
+      background: #ffffff;
+    }
+
+    /* footer */
+    .footer {
+      background: #f8fafc;
+      padding: 56px 0 32px;
+      border-top: 1px solid #e6edf4;
+      margin-top: 70px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+    }
+    .footer-col h4 {
+      margin-bottom: 18px;
+      font-size: 1.2rem;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col li {
+      margin-bottom: 12px;
+    }
+    .footer-col a {
+      text-decoration: none;
+      color: #4e6b85;
+      transition: 0.2s;
+    }
+    .footer-col a:hover {
+      color: #2c9cd4;
+    }
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      margin-top: 12px;
+    }
+    .social-icons a {
+      font-size: 1.5rem;
+      color: #5f7f9e;
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 48px;
+      color: #7a8e9e;
+      font-size: 0.85rem;
+    }
+
+    /* floating whatsapp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25d366;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+      transition: 0.2s;
+      z-index: 999;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      background: #20b859;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: white;
+        padding: 24px 0;
+        gap: 20px;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .full-width {
+        grid-column: span 1;
+      }
+      .process-stepper {
+        flex-direction: column;
+        align-items: center;
+      }
+      .step {
+        max-width: 280px;
+      }
+    }
+    img {
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sticky Navbar -->
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo">AtoZ<span>Cleaning</span></div>
+    <button class="mobile-menu-btn" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#whyus">Why Us</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#booking">Book</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Spotless Restrooms, <br>Healthier Spaces</h1>
+        <p>Professional restroom cleaning services you can trust — eco-friendly, reliable, and thorough for commercial & residential spaces.</p>
+        <div class="hero-btns">
+          <a href="#booking" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book Now</a>
+          <a href="#contact" class="btn btn-outline"><i class="fas fa-file-invoice"></i> Get a Quote</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://placehold.co/600x500/eef5fc/2c9cd4?text=Clean+Restroom+Image" alt="Bright clean restroom with natural light">
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="container">
+    <h2 class="section-title">Premium Services</h2>
+    <div class="section-sub">Tailored for every space — commercial, office, or home</div>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon"><i class="fas fa-toilet"></i></div><h3>Deep Restroom Cleaning</h3><p>Tile grout, sinks, mirrors, and hidden germs eliminated.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-building"></i></div><h3>Office & Commercial</h3><p>High-traffic facilities kept spotless and sanitary.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-spray-can-sparkles"></i></div><h3>Sanitization & Disinfection</h3><p>Hospital-grade disinfectants for total peace of mind.</p></div>
+      <div class="service-card"><div class="service-icon"><i class="fas fa-calendar-alt"></i></div><h3>Scheduled Maintenance</h3><p>Weekly, bi-weekly plans — never worry about restrooms.</p></div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section id="whyus" class="container">
+    <h2 class="section-title">Why Choose AtoZCleaning</h2>
+    <div class="section-sub">Your hygiene is our #1 priority</div>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-icon"><i class="fas fa-user-check"></i></div><h4>Trained Professionals</h4><p>Certified staff with background checks</p></div>
+      <div class="why-item"><div class="why-icon"><i class="fas fa-leaf"></i></div><h4>Eco-Friendly Products</h4><p>Safe for kids, pets & environment</p></div>
+      <div class="why-item"><div class="why-icon"><i class="fas fa-tag"></i></div><h4>Affordable Pricing</h4><p>Transparent quotes, no hidden fees</p></div>
+      <div class="why-item"><div class="why-icon"><i class="fas fa-medal"></i></div><h4>100% Satisfaction</h4><p>Guaranteed or we re-clean for free</p></div>
+    </div>
+  </section>
+
+  <!-- Process Section (horizontal stepper) -->
+  <section id="process" class="container">
+    <h2 class="section-title">Our Simple Process</h2>
+    <div class="section-sub">Step-by-step hygiene transformation</div>
+    <div class="process-stepper">
+      <div class="step"><div class="step-circle">1</div><h4>Inspection</h4><p>We assess & identify problem areas</p></div>
+      <div class="step"><div class="step-circle">2</div><h4>Deep Cleaning</h4><p>Power scrub + stain removal</p></div>
+      <div class="step"><div class="step-circle">3</div><h4>Sanitization</h4><p>Hospital-grade disinfection</p></div>
+      <div class="step"><div class="step-circle">4</div><h4>Final Check</h4><p>Quality inspection & feedback</p></div>
+    </div>
+  </section>
+
+  <!-- Before / After Visuals -->
+  <div class="container beforeafter">
+    <h2 class="section-title">See the Transformation</h2>
+    <div class="ba-container">
+      <div class="ba-card"><img class="ba-img" src="https://placehold.co/400x250/d9e8f5/2c9cd4?text=Before:+Stained+Grout" alt="Before cleaning"><div class="ba-label">Before</div></div>
+      <div class="ba-card"><img class="ba-img" src="https://placehold.co/400x250/cbe4fe/ffffff?text=After:+Spotless+Shine" alt="After cleaning"><div class="ba-label">After</div></div>
+      <div class="ba-card"><img class="ba-img" src="https://placehold.co/400x250/e2f0fa/2c9cd4?text=Dirty+Sink" alt="Before sink"><div class="ba-label">Before</div></div>
+      <div class="ba-card"><img class="ba-img" src="https://placehold.co/400x250/f0f9ff/0a4b6e?text=Sparkling+Sink" alt="After sink"><div class="ba-label">After</div></div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="container">
+    <h2 class="section-title">Happy Customers</h2>
+    <div class="section-sub">Join hundreds of satisfied spaces</div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="testimonial-text">“AtoZCleaning transformed our office restrooms — they smell fresh, look brand new. Highly professional!”</p><div class="client-name">— Sarah M., Office Manager</div></div>
+      <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><p class="testimonial-text">“Eco-friendly products and amazing attention to detail. Our kids’ school restrooms are spotless.”</p><div class="client-name">— David R., Facility Director</div></div>
+      <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="testimonial-text">“Best deep cleaning service! Punctual, thorough, and fair pricing. Highly recommend.”</p><div class="client-name">— Linda T., Homeowner</div></div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="container booking-section">
+    <h2 class="section-title" style="text-align:left;">Request a Cleaning</h2>
+    <p style="margin-bottom:28px;">Fill the form and we’ll contact you within 1 hour</p>
+    <form id="bookingForm" action="#" method="post">
+      <div class="form-grid">
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="John Carter" required id="name"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+1 234 567 8900" required id="phone"></div>
+        <div class="form-group"><label>Location (City/Area)</label><input type="text" placeholder="e.g., Downtown" required id="location"></div>
+        <div class="form-group"><label>Service Type</label><select id="serviceType"><option>Deep Restroom Cleaning</option><option>Office & Commercial</option><option>Sanitization & Disinfection</option><option>Scheduled Maintenance Plan</option></select></div>
+        <div class="full-width"><button type="submit" class="btn btn-primary btn-submit"><i class="fas fa-broom"></i> Schedule Cleaning</button></div>
+      </div>
+    </form>
+  </section>
+
+  <!-- Footer + contact -->
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>AtoZCleaning</h4><p>Your trusted partner for commercial & residential restroom hygiene.</p><div class="social-icons"><a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></div></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#whyus">Why Us</a></li><li><a href="#booking">Book Now</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><i class="fas fa-phone-alt"></i> <a href="tel:+18005551234">+1 (800) 555-1234</a></li><li><i class="fas fa-envelope"></i> <a href="mailto:hello@atozcleaning.com">hello@atozcleaning.com</a></li><li><i class="fas fa-map-marker-alt"></i> 123 Hygiene Ave, Suite 200</li></ul></div>
+    </div>
+    <div class="container copyright"><p>© 2025 AtoZCleaning — Spotless restrooms, healthier environments. All rights reserved.</p></div>
+  </footer>
+</main>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/18005551234?text=Hello!%20I%20need%20a%20professional%20restroom%20cleaning%20quote" class="whatsapp-float" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if(menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+  }
+
+  // Booking form alert (simulate conversion friendly)
+  const form = document.getElementById('bookingForm');
+  if(form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name')?.value.trim() || '';
+      if(name.length < 2) {
+        alert("Please enter your full name.");
+        return;
+      }
+      alert(`✨ Thanks ${name}, your cleaning request has been received! We’ll contact you shortly to confirm.`);
+      form.reset();
+    });
+  }
+
+  // smooth scroll for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if(href === "#" || href === "") return;
+      const target = document.querySelector(href);
+      if(target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if(navLinks.classList.contains('show')) navLinks.classList.remove('show');
+      }
+    });
+  });
+  // add active step animation on process (just for fun, set active classes)
+  const steps = document.querySelectorAll('.step');
+  if(steps.length) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          steps.forEach((step, idx) => {
+            setTimeout(() => { step.classList.add('active'); }, idx * 150);
+          });
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+    observer.observe(document.querySelector('#process'));
+  }
+  // initial set step 1 active on load for style
+  setTimeout(() => { if(steps[0]) steps[0].classList.add('active'); }, 300);
+</script>
+</body>
+</html>
